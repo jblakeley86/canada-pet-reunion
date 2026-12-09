@@ -1,1 +1,186 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Canada Pet Reunion connects Canadian communities with lost and found pet resources.">
+<title>Canada Pet Reunion</title>
+<style>
+:root{--green:#244c50;--rust:#bd7654;--cream:#f5f8f7;--ink:#293b43;--muted:#617178}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+header{background:var(--green);color:#fff;text-align:center;padding:25px 16px}
+header h1{margin:0;font-size:clamp(26px,6vw,38px)}
+header p{margin:7px 0 0;font-size:12px;letter-spacing:2px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;background:#fff;padding:13px 10px;box-shadow:0 2px 6px #0001}
+nav a{color:var(--green);text-decoration:none;font-weight:bold;font-size:14px}
+.hero{text-align:center;background:#e7efeb;padding:32px 18px}
+.hero h2{color:var(--green);margin:0 0 8px;font-size:27px}
+.hero p{max-width:680px;margin:auto}
+main{max-width:1050px;margin:auto;padding:12px 15px 40px}
+section{margin:25px 0}
+h2.section-title{text-align:center;color:var(--green);font-size:25px}
+.panel{background:#fff;border-radius:14px;padding:22px;box-shadow:0 3px 12px #0000000c}
+.spotlight-placeholder{text-align:center;background:#f1f5f3;border:2px dashed #bdcfc7;border-radius:12px;padding:30px 15px}
+.paw{font-size:42px}
+.search-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;align-items:end}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:5px}
+input,select{width:100%;padding:12px;border:1px solid #cbd6d1;border-radius:7px;font-size:15px;background:#fff}
+button,.button{display:inline-block;border:0;border-radius:7px;padding:12px 18px;background:var(--rust);color:#fff;font-weight:bold;font-size:15px;text-decoration:none;cursor:pointer}
+button:hover,.button:hover{filter:brightness(.92)}
+.search-button{width:100%;margin-top:16px}
+.note{background:#fff6e9;border-left:4px solid var(--rust);padding:12px 14px;border-radius:5px;font-size:14px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 3px 10px #0000000c}
+.card h3{color:var(--green);margin:0 0 7px}
+.card p{font-size:14px}
+.card a{color:#246b72;font-weight:bold}
+.small{font-size:13px;color:var(--muted)}
+footer{background:var(--green);color:#fff;text-align:center;padding:24px 15px;font-size:13px}
+@media(max-width:520px){nav{gap:10px}nav a{font-size:12px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🐾 Canada Pet Reunion</h1>
+  <p>CONNECTING COMMUNITIES. REUNITING FAMILIES.</p>
+</header>
+<nav>
+  <a href="#spotlight">Found Pet Spotlight</a>
+  <a href="#search">Find Resources</a>
+  <a href="#websites">Lost &amp; Found Websites</a>
+  <a href="#organizations">Humane Societies &amp; SPCAs</a>
+  <a href="#facebook">Facebook Groups</a>
+</nav>
+<div class="hero">
+  <h2>One Search. A Nation of Helping Hands.</h2>
+  <p>When a pet goes missing, every minute matters. Find established lost-and-found resources, animal organizations and local communities working to bring pets home.</p>
+</div>
+<main>
+<section id="spotlight" class="panel">
+  <h2 class="section-title">🐾 Have You Seen This Pet?</h2>
+  <div class="spotlight-placeholder">
+    <div class="paw">🐶 🐱</div>
+    <h3>Found Pet Spotlight</h3>
+    <p>Authorized found-pet photos and original listing links will appear here.</p>
+    <p class="small">No sample or unverified pet reports are displayed.</p>
+  </div>
+</section>
+
+<section id="search" class="panel">
+  <h2 class="section-title">Find Lost-and-Found Resources Near You</h2>
+  <p>Search by community or postal code. Choose a wider radius to explore more resources.</p>
+  <div class="search-grid">
+    <div>
+      <label for="location">City or postal code</label>
+      <input id="location" type="text" placeholder="e.g. Red Deer or T4N 1X4">
+    </div>
+    <div>
+      <label for="radius">Search distance</label>
+      <select id="radius">
+        <option value="25">25 km</option>
+        <option value="50">50 km</option>
+        <option value="100" selected>100 km</option>
+        <option value="250">250 km</option>
+        <option value="500">500 km</option>
+        <option value="all">All of Canada</option>
+      </select>
+    </div>
+    <div>
+      <label for="kind">Resource type</label>
+      <select id="kind">
+        <option value="all">All resources</option>
+        <option value="website">Lost-and-found websites</option>
+        <option value="shelter">Humane societies &amp; SPCAs</option>
+        <option value="municipal">Municipal animal services</option>
+        <option value="facebook">Facebook groups</option>
+      </select>
+    </div>
+  </div>
+  <button class="search-button" type="button" onclick="showSearchMessage()">Search Resources</button>
+  <div id="searchMessage" class="note" role="status" style="display:none;margin-top:15px"></div>
+  <p class="small">The searchable directory is being assembled and verified, starting with Alberta. This search form is a preview and does not yet perform a live location search.</p>
+</section>
+
+<section id="websites">
+  <h2 class="section-title">Canadian &amp; North American Lost-and-Found Websites</h2>
+  <p class="intro">These independent services have their own reporting and search processes. Visit the original website to search listings or submit a report. Canada Pet Reunion does not search their databases automatically.</p>
+  <div class="card-grid">
+    <article class="card">
+      <h3>Lost.ca</h3>
+      <p>Canadian lost-and-found pet resource.</p>
+      <a href="https://lost.ca/" target="_blank" rel="noopener">Visit Lost.ca</a>
+    </article>
+    <article class="card">
+      <h3>PawBoost</h3>
+      <p>Lost-and-found pet reports and community alerts.</p>
+      <a href="https://www.pawboost.com/" target="_blank" rel="noopener">Visit PawBoost</a>
+    </article>
+    <article class="card">
+      <h3>Pet FBI</h3>
+      <p>Lost-and-found pet reporting and search resources.</p>
+      <a href="https://petfbi.org/" target="_blank" rel="noopener">Visit Pet FBI</a>
+    </article>
+    <article class="card">
+      <h3>Local Pet Finder</h3>
+      <p>Community-based lost-and-found pet listings.</p>
+      <a href="https://www.localpetfinder.ca/canada/lost-and-found-pets" target="_blank" rel="noopener">Visit Local Pet Finder</a>
+    </article>
+    <article class="card">
+      <h3>Pet Search Canada</h3>
+      <p>Pet-search and animal-service resource directory.</p>
+      <a href="https://petsearchcanada.com/" target="_blank" rel="noopener">Visit Pet Search Canada</a>
+    </article>
+  </div>
+  <p class="small">Directory links are provided as starting points. Always check each service's current coverage and instructions.</p>
+</section>
+
+<section id="organizations">
+  <h2 class="section-title">Humane Societies, SPCAs &amp; Animal Services</h2>
+  <div class="panel">
+    <p>We're building an Alberta-first directory of humane societies, SPCAs and municipal animal services. Listings will identify the organization type, community served, contact details and the correct lost-and-found page where available.</p>
+    <p class="note">A nearby organization may not serve your municipality. Check its service area and local reporting requirements before contacting or travelling.</p>
+    <p><a href="https://albertaspca.org/animal-shelters/" target="_blank" rel="noopener">Visit the Alberta SPCA animal shelter directory</a></p>
+  </div>
+</section>
+
+<section id="facebook">
+  <h2 class="section-title">Facebook Lost &amp; Found Pet Groups</h2>
+  <div class="panel">
+    <p>Facebook groups will have their own separate directory, organized by community and region—not mixed in with website listings.</p>
+    <p class="small">Group activity, location coverage and links will be checked before listings are added. Facebook membership or posting rules are set by each group.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">How Canada Pet Reunion Works</h2>
+  <div class="card-grid">
+    <article class="card"><h3>1. Search locally</h3><p>Find animal organizations and lost-and-found resources serving your area.</p></article>
+    <article class="card"><h3>2. Contact the source</h3><p>Follow the original website, shelter or group's process to report or search for a pet.</p></article>
+    <article class="card"><h3>3. Spread the word</h3><p>Connect with local communities and share authorized information to help pets get home.</p></article>
+  </div>
+</section>
+</main>
+<footer>
+  <strong>Canada Pet Reunion</strong>
+  <p>Connecting communities. Reuniting families.</p>
+  <p>Canada Pet Reunion is an independent resource directory. It does not replace contacting local animal services, shelters or veterinary clinics.</p>
+</footer>
+
+<script>
+function showSearchMessage() {
+  const location = document.getElementById('location').value.trim();
+  const radius = document.getElementById('radius').value;
+  const kind = document.getElementById('kind');
+  const message = document.getElementById('searchMessage');
+  message.style.display = 'block';
+  if (!location && radius !== 'all') {
+    message.textContent = 'Please enter a city or postal code to begin.';
+    return;
+  }
+  message.textContent = 'Thanks! The directory search is not connected yet. Alberta listings and location-based search are being prepared. Your search: ' + (location || 'All Canada') + ' — ' + (radius === 'all' ? 'All of Canada' : radius + ' km') + ' — ' + kind.options[kind.selectedIndex].text + '.';
+}
+</script>
+</body>
+</html>
