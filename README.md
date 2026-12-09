@@ -1,2 +1,2 @@
 # canada-pet-reunion
-Connecting familiee
+Connecting families
