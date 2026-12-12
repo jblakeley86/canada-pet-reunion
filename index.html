@@ -50,6 +50,14 @@ h2{margin:0 0 12px;color:var(--navy-deep);font:500 clamp(1.55rem,3.5vw,2rem)/1.2
 .fb-meta{font-size:.92rem}
 .muted-link{display:inline-block;color:var(--muted);font-size:.92rem;font-style:italic}
 .source-line{margin:16px 0 0;color:var(--muted);font-size:.9rem}
+.fb-region-group{margin:0 0 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fb-region-group>summary{cursor:pointer;list-style:none;padding:17px 19px;background:#eef2f4;color:var(--navy-deep);font-weight:700;font-size:1.04rem;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fb-region-group>summary::-webkit-details-marker{display:none}
+.fb-region-group>summary:after{content:"+";font-size:1.3rem;color:var(--copper);font-weight:400}
+.fb-region-group[open]>summary:after{content:"−"}
+.fb-region-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:12px}
+.region-total{margin-left:auto;margin-right:8px;color:var(--muted);font-size:.86rem;font-weight:500}
+@media(max-width:650px){.fb-region-cards{grid-template-columns:1fr}}
 .region-group{margin:0 0 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .region-group>summary{cursor:pointer;list-style:none;padding:17px 19px;background:#eef2f4;color:var(--navy-deep);font-weight:700;font-size:1.04rem;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .region-group>summary::-webkit-details-marker{display:none}
@@ -149,60 +157,84 @@ footer p{margin:0}
     <div class="section-heading">
       <p class="eyebrow">Community resources</p>
       <h2>Alberta Lost &amp; Found Facebook Groups</h2>
-      <p>Browse local community groups by region or search by community or group name. Group names and links are provided for visitors to open the original Facebook group.</p>
+      <p>Search by community or group name, or expand a region to browse its local groups. Group names and links are provided for visitors to open the original Facebook group.</p>
     </div>
     <div class="directory-controls">
       <label for="groupSearch">Search groups</label>
       <input id="groupSearch" type="search" placeholder="Try a city, town or group name" autocomplete="off">
-      <label for="regionFilter">Filter by region</label>
-      <select id="regionFilter">
-        <option value="all">All regions</option>
-        <option>Edmonton &amp; Metro Area</option>
-        <option>Central Alberta</option>
-        <option>Calgary &amp; Metro Area</option>
-        <option>Northern Alberta</option>
-        <option>Eastern &amp; Lakeland Alberta</option>
-        <option>Southern Alberta</option>
-        <option>Province-Wide &amp; National</option>
-      </select>
       <p id="groupCount" class="results-count" aria-live="polite">Showing all listed groups</p>
     </div>
-    <div class="cards" id="facebookGroups">
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton edmonton lost pets edmonton &amp; metro area"><h3>Edmonton Lost Pets</h3><p class="fb-meta">Edmonton · 47K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/EdmontonLostPets/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton edmonton and area pets found edmonton &amp; metro area"><h3>Edmonton and Area Pets Found</h3><p class="fb-meta">Edmonton · 8.7K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/298839025370627/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton north edmonton lost pets edmonton &amp; metro area"><h3>North Edmonton Lost Pets</h3><p class="fb-meta">Edmonton · 8.3K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/838371353567451/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton edmonton, ab – lost dogs, cats &amp; pets – pawboost community edmonton &amp; metro area"><h3>Edmonton, AB – Lost Dogs, Cats &amp; Pets – PawBoost Community</h3><p class="fb-meta">Edmonton · 7.9K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/957850222233795/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton lost pets in edmonton and outer area edmonton &amp; metro area"><h3>Lost Pets In Edmonton And Outer Area</h3><p class="fb-meta">Edmonton · 7.2K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/380465798828974/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton edmonton and area lost and found pets edmonton &amp; metro area"><h3>Edmonton and area lost and Found Pets</h3><p class="fb-meta">Edmonton · 4.7K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/270991951010220/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="sherwood park sherwood park, alberta – lost &amp; found animals edmonton &amp; metro area"><h3>Sherwood Park, Alberta – Lost &amp; Found Animals</h3><p class="fb-meta">Sherwood Park · 15K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1439262569677754/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="spruce grove / stony plain / parkland county spruce grove / stony plain / parkland county lost and found pets edmonton &amp; metro area"><h3>Spruce Grove / Stony Plain / Parkland County Lost and Found Pets</h3><p class="fb-meta">Spruce Grove / Stony Plain / Parkland County · 14K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/686497918161297/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="spruce grove / stony plain / parkland county cats lost and found parkland county, spruce grove, stony plain edmonton &amp; metro area"><h3>Cats Lost and Found Parkland County, Spruce Grove, Stony Plain</h3><p class="fb-meta">Spruce Grove / Stony Plain / Parkland County</p><a class="text-link" href="https://www.facebook.com/groups/1014007445289439/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="st. albert st. albert lost &amp; or found pets edmonton &amp; metro area"><h3>St. Albert Lost &amp; Or Found Pets</h3><p class="fb-meta">St. Albert · 6.6K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/674181803141354/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="fort saskatchewan fort saskatchewan lost and found pets edmonton &amp; metro area"><h3>Fort Saskatchewan Lost and Found PETS</h3><p class="fb-meta">Fort Saskatchewan · 6.4K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/fortpets.findme/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="leduc lost pets leduc and area edmonton &amp; metro area"><h3>Lost Pets Leduc and Area</h3><p class="fb-meta">Leduc · 6.2K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/710385916005822/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Central Alberta" data-search="olds olds and area lost and found pets central alberta"><h3>Olds and Area Lost and Found Pets</h3><p class="fb-meta">Olds · 5.4K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/166042000166298/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Central Alberta" data-search="camrose camrose and area lost and found pets central alberta"><h3>Camrose And Area Lost And Found Pets</h3><p class="fb-meta">Camrose · 5.2K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/257421514644961/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Central Alberta" data-search="ponoka ponoka lost and found pets central alberta"><h3>Ponoka Lost and Found Pets</h3><p class="fb-meta">Ponoka · 3.3K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/LostandFoundPetsofPonoka/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Central Alberta" data-search="stettler lost and found pets in the stettler area central alberta"><h3>Lost and Found Pets in the Stettler Area</h3><p class="fb-meta">Stettler · 2.8K members · Private</p><span class="muted-link">Facebook URL still needed</span></article>
-      <article class="resource-card fb-card" data-region="Central Alberta" data-search="rocky mountain house rocky mountain house pet page lost, found &amp; homeless central alberta"><h3>Rocky Mountain House Pet Page Lost, Found &amp; Homeless</h3><p class="fb-meta">Rocky Mountain House · 2.2K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/208444695980678/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Central Alberta" data-search="wetaskiwin lost / found pets of wetaskiwin and surrounding area central alberta"><h3>Lost / Found Pets of Wetaskiwin and surrounding Area</h3><p class="fb-meta">Wetaskiwin · 1.7K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/572640822845714/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Central Alberta" data-search="bashaw bashaw and area lost and found pets and farm animals central alberta"><h3>Bashaw And Area Lost And Found Pets And Farm Animals</h3><p class="fb-meta">Bashaw · 910 members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1668985879840931/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Calgary &amp; Metro Area" data-search="airdrie airdrie, alberta – lost and found pets calgary &amp; metro area"><h3>Airdrie, Alberta – Lost And Found Pets</h3><p class="fb-meta">Airdrie · 13K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/133073310202713/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Calgary &amp; Metro Area" data-search="calgary calgary, alberta – lost and found pets calgary &amp; metro area"><h3>Calgary, Alberta – Lost and Found Pets</h3><p class="fb-meta">Calgary · 28K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/6071259899/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Calgary &amp; Metro Area" data-search="calgary lost &amp; found pets calgary and surrounding areas calgary &amp; metro area"><h3>Lost &amp; Found pets CALGARY and surrounding areas</h3><p class="fb-meta">Calgary · 44K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/138383929513071/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Calgary &amp; Metro Area" data-search="strathmore strathmore, alberta &amp; area lost and found pets calgary &amp; metro area"><h3>Strathmore, Alberta &amp; Area Lost and Found Pets</h3><p class="fb-meta">Strathmore · 4.8K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/454419294597511/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Northern Alberta" data-search="fort mcmurray fort mcmurray lost and found pets northern alberta"><h3>Fort McMurray Lost and Found Pets</h3><p class="fb-meta">Fort McMurray · 9.7K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/146853378835892/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Northern Alberta" data-search="grande prairie grande prairie, alberta — lost and found pets northern alberta"><h3>Grande Prairie, Alberta — Lost And Found Pets</h3><p class="fb-meta">Grande Prairie · 8.5K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/334043042280226/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Northern Alberta" data-search="barrhead barrhead, alberta and area lost and found pets northern alberta"><h3>Barrhead, Alberta and Area Lost and Found Pets</h3><p class="fb-meta">Barrhead · 2.1K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1411392439171839/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Northern Alberta" data-search="high prairie high prairie and area lost and found pets northern alberta"><h3>High Prairie And Area Lost and Found Pets</h3><p class="fb-meta">High Prairie · 1.6K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/124342061101162/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Eastern &amp; Lakeland Alberta" data-search="lloydminster lloyd and area missing pets eastern &amp; lakeland alberta"><h3>Lloyd and area missing pets</h3><p class="fb-meta">Lloydminster · 11K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/513401438672949/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Eastern &amp; Lakeland Alberta" data-search="ardmore / bonnyville / fort kent ardmore, bonnyville, fort kent and area lost &amp; found pets eastern &amp; lakeland alberta"><h3>Ardmore, Bonnyville, Fort Kent and Area Lost &amp; Found Pets</h3><p class="fb-meta">Ardmore / Bonnyville / Fort Kent · 4.8K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/204644649881837/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Eastern &amp; Lakeland Alberta" data-search="st. paul st.paul alberta lost &amp; found pets eastern &amp; lakeland alberta"><h3>St.Paul Alberta lost &amp; found pets</h3><p class="fb-meta">St. Paul · 4.3K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1109006015952268/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Southern Alberta" data-search="lethbridge lethbridge missing pets southern alberta"><h3>Lethbridge Missing Pets</h3><p class="fb-meta">Lethbridge · 6.4K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/4168590226559801/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Southern Alberta" data-search="lethbridge lethbridge missing and found pets southern alberta"><h3>Lethbridge Missing And Found Pets</h3><p class="fb-meta">Lethbridge · 4.8K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1215563972737219/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Southern Alberta" data-search="willow creek md lost &amp; found pets willow creek md &amp; areas southern alberta"><h3>Lost &amp; Found Pets Willow Creek MD &amp; Areas</h3><p class="fb-meta">Willow Creek MD · 1.6K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1354787738656122/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Province-Wide &amp; National" data-search="alberta lost &amp; found pets in alberta province-wide &amp; national"><h3>Lost &amp; Found Pets In Alberta</h3><p class="fb-meta">Alberta · 8.4K members · Private</p><a class="text-link" href="https://www.facebook.com/groups/506764789371576/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
-      <article class="resource-card fb-card" data-region="Province-Wide &amp; National" data-search="canada stolen,missing, exploited pets canada province-wide &amp; national"><h3>Stolen,missing, exploited pets Canada</h3><p class="fb-meta">Canada · 17K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/940943059285491/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+    <div id="facebookGroups">
+      <details class="fb-region-group" data-region-group="Northern Alberta">
+        <summary>Northern Alberta <span class="region-total">4 groups</span></summary>
+        <div class="fb-region-cards">
+          <article class="resource-card fb-card" data-region="Northern Alberta" data-search="fort mcmurray fort mcmurray lost and found pets northern alberta"><h3>Fort McMurray Lost and Found Pets</h3><p class="fb-meta">Fort McMurray · 9.7K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/146853378835892/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Northern Alberta" data-search="grande prairie grande prairie, alberta — lost and found pets northern alberta"><h3>Grande Prairie, Alberta — Lost And Found Pets</h3><p class="fb-meta">Grande Prairie · 8.5K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/334043042280226/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Northern Alberta" data-search="barrhead barrhead, alberta and area lost and found pets northern alberta"><h3>Barrhead, Alberta and Area Lost and Found Pets</h3><p class="fb-meta">Barrhead · 2.1K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1411392439171839/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Northern Alberta" data-search="high prairie high prairie and area lost and found pets northern alberta"><h3>High Prairie And Area Lost and Found Pets</h3><p class="fb-meta">High Prairie · 1.6K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/124342061101162/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+        </div>
+      </details>
+      <details class="fb-region-group" data-region-group="Central Alberta">
+        <summary>Central Alberta <span class="region-total">7 groups</span></summary>
+        <div class="fb-region-cards">
+          <article class="resource-card fb-card" data-region="Central Alberta" data-search="olds olds and area lost and found pets central alberta"><h3>Olds and Area Lost and Found Pets</h3><p class="fb-meta">Olds · 5.4K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/166042000166298/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Central Alberta" data-search="camrose camrose and area lost and found pets central alberta"><h3>Camrose And Area Lost And Found Pets</h3><p class="fb-meta">Camrose · 5.2K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/257421514644961/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Central Alberta" data-search="ponoka ponoka lost and found pets central alberta"><h3>Ponoka Lost and Found Pets</h3><p class="fb-meta">Ponoka · 3.3K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/LostandFoundPetsofPonoka/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Central Alberta" data-search="stettler lost and found pets in the stettler area central alberta"><h3>Lost and Found Pets in the Stettler Area</h3><p class="fb-meta">Stettler · 2.8K members · Private</p><span class="muted-link">Facebook URL still needed</span></article>
+          <article class="resource-card fb-card" data-region="Central Alberta" data-search="rocky mountain house rocky mountain house pet page lost, found &amp; homeless central alberta"><h3>Rocky Mountain House Pet Page Lost, Found &amp; Homeless</h3><p class="fb-meta">Rocky Mountain House · 2.2K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/208444695980678/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Central Alberta" data-search="wetaskiwin lost / found pets of wetaskiwin and surrounding area central alberta"><h3>Lost / Found Pets of Wetaskiwin and surrounding Area</h3><p class="fb-meta">Wetaskiwin · 1.7K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/572640822845714/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Central Alberta" data-search="bashaw bashaw and area lost and found pets and farm animals central alberta"><h3>Bashaw And Area Lost And Found Pets And Farm Animals</h3><p class="fb-meta">Bashaw · 910 members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1668985879840931/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+        </div>
+      </details>
+      <details class="fb-region-group" data-region-group="Edmonton &amp; Metro Area">
+        <summary>Edmonton &amp; Metro Area <span class="region-total">12 groups</span></summary>
+        <div class="fb-region-cards">
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton edmonton lost pets edmonton &amp; metro area"><h3>Edmonton Lost Pets</h3><p class="fb-meta">Edmonton · 47K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/EdmontonLostPets/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton edmonton and area pets found edmonton &amp; metro area"><h3>Edmonton and Area Pets Found</h3><p class="fb-meta">Edmonton · 8.7K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/298839025370627/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton north edmonton lost pets edmonton &amp; metro area"><h3>North Edmonton Lost Pets</h3><p class="fb-meta">Edmonton · 8.3K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/838371353567451/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton edmonton, ab – lost dogs, cats &amp; pets – pawboost community edmonton &amp; metro area"><h3>Edmonton, AB – Lost Dogs, Cats &amp; Pets – PawBoost Community</h3><p class="fb-meta">Edmonton · 7.9K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/957850222233795/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton lost pets in edmonton and outer area edmonton &amp; metro area"><h3>Lost Pets In Edmonton And Outer Area</h3><p class="fb-meta">Edmonton · 7.2K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/380465798828974/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="edmonton edmonton and area lost and found pets edmonton &amp; metro area"><h3>Edmonton and area lost and Found Pets</h3><p class="fb-meta">Edmonton · 4.7K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/270991951010220/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="sherwood park sherwood park, alberta – lost &amp; found animals edmonton &amp; metro area"><h3>Sherwood Park, Alberta – Lost &amp; Found Animals</h3><p class="fb-meta">Sherwood Park · 15K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1439262569677754/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="spruce grove / stony plain / parkland county spruce grove / stony plain / parkland county lost and found pets edmonton &amp; metro area"><h3>Spruce Grove / Stony Plain / Parkland County Lost and Found Pets</h3><p class="fb-meta">Spruce Grove / Stony Plain / Parkland County · 14K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/686497918161297/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="spruce grove / stony plain / parkland county cats lost and found parkland county, spruce grove, stony plain edmonton &amp; metro area"><h3>Cats Lost and Found Parkland County, Spruce Grove, Stony Plain</h3><p class="fb-meta">Spruce Grove / Stony Plain / Parkland County</p><a class="text-link" href="https://www.facebook.com/groups/1014007445289439/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="st. albert st. albert lost &amp; or found pets edmonton &amp; metro area"><h3>St. Albert Lost &amp; Or Found Pets</h3><p class="fb-meta">St. Albert · 6.6K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/674181803141354/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="fort saskatchewan fort saskatchewan lost and found pets edmonton &amp; metro area"><h3>Fort Saskatchewan Lost and Found PETS</h3><p class="fb-meta">Fort Saskatchewan · 6.4K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/fortpets.findme/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Edmonton &amp; Metro Area" data-search="leduc lost pets leduc and area edmonton &amp; metro area"><h3>Lost Pets Leduc and Area</h3><p class="fb-meta">Leduc · 6.2K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/710385916005822/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+        </div>
+      </details>
+      <details class="fb-region-group" data-region-group="Calgary &amp; Metro Area">
+        <summary>Calgary &amp; Metro Area <span class="region-total">4 groups</span></summary>
+        <div class="fb-region-cards">
+          <article class="resource-card fb-card" data-region="Calgary &amp; Metro Area" data-search="airdrie airdrie, alberta – lost and found pets calgary &amp; metro area"><h3>Airdrie, Alberta – Lost And Found Pets</h3><p class="fb-meta">Airdrie · 13K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/133073310202713/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Calgary &amp; Metro Area" data-search="calgary calgary, alberta – lost and found pets calgary &amp; metro area"><h3>Calgary, Alberta – Lost and Found Pets</h3><p class="fb-meta">Calgary · 28K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/6071259899/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Calgary &amp; Metro Area" data-search="calgary lost &amp; found pets calgary and surrounding areas calgary &amp; metro area"><h3>Lost &amp; Found pets CALGARY and surrounding areas</h3><p class="fb-meta">Calgary · 44K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/138383929513071/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Calgary &amp; Metro Area" data-search="strathmore strathmore, alberta &amp; area lost and found pets calgary &amp; metro area"><h3>Strathmore, Alberta &amp; Area Lost and Found Pets</h3><p class="fb-meta">Strathmore · 4.8K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/454419294597511/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+        </div>
+      </details>
+      <details class="fb-region-group" data-region-group="Eastern &amp; Lakeland Alberta">
+        <summary>Eastern &amp; Lakeland Alberta <span class="region-total">3 groups</span></summary>
+        <div class="fb-region-cards">
+          <article class="resource-card fb-card" data-region="Eastern &amp; Lakeland Alberta" data-search="lloydminster lloyd and area missing pets eastern &amp; lakeland alberta"><h3>Lloyd and area missing pets</h3><p class="fb-meta">Lloydminster · 11K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/513401438672949/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Eastern &amp; Lakeland Alberta" data-search="ardmore / bonnyville / fort kent ardmore, bonnyville, fort kent and area lost &amp; found pets eastern &amp; lakeland alberta"><h3>Ardmore, Bonnyville, Fort Kent and Area Lost &amp; Found Pets</h3><p class="fb-meta">Ardmore / Bonnyville / Fort Kent · 4.8K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/204644649881837/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Eastern &amp; Lakeland Alberta" data-search="st. paul st.paul alberta lost &amp; found pets eastern &amp; lakeland alberta"><h3>St.Paul Alberta lost &amp; found pets</h3><p class="fb-meta">St. Paul · 4.3K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1109006015952268/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+        </div>
+      </details>
+      <details class="fb-region-group" data-region-group="Southern Alberta">
+        <summary>Southern Alberta <span class="region-total">3 groups</span></summary>
+        <div class="fb-region-cards">
+          <article class="resource-card fb-card" data-region="Southern Alberta" data-search="lethbridge lethbridge missing pets southern alberta"><h3>Lethbridge Missing Pets</h3><p class="fb-meta">Lethbridge · 6.4K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/4168590226559801/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Southern Alberta" data-search="lethbridge lethbridge missing and found pets southern alberta"><h3>Lethbridge Missing And Found Pets</h3><p class="fb-meta">Lethbridge · 4.8K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1215563972737219/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Southern Alberta" data-search="willow creek md lost &amp; found pets willow creek md &amp; areas southern alberta"><h3>Lost &amp; Found Pets Willow Creek MD &amp; Areas</h3><p class="fb-meta">Willow Creek MD · 1.6K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/1354787738656122/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+        </div>
+      </details>
+      <details class="fb-region-group" data-region-group="Province-Wide &amp; National">
+        <summary>Province-Wide &amp; National <span class="region-total">2 groups</span></summary>
+        <div class="fb-region-cards">
+          <article class="resource-card fb-card" data-region="Province-Wide &amp; National" data-search="alberta lost &amp; found pets in alberta province-wide &amp; national"><h3>Lost &amp; Found Pets In Alberta</h3><p class="fb-meta">Alberta · 8.4K members · Private</p><a class="text-link" href="https://www.facebook.com/groups/506764789371576/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+          <article class="resource-card fb-card" data-region="Province-Wide &amp; National" data-search="canada stolen,missing, exploited pets canada province-wide &amp; national"><h3>Stolen,missing, exploited pets Canada</h3><p class="fb-meta">Canada · 17K members · Public</p><a class="text-link" href="https://www.facebook.com/groups/940943059285491/" target="_blank" rel="noopener noreferrer">Open Facebook group</a></article>
+        </div>
+      </details>
     </div>
     <p id="noGroups" class="directory-note" hidden>No groups match that search. Try another town or select all regions.</p>
     <p class="source-line">Group activity has been checked by the site administrator. Membership counts are approximate and may change. Private groups may require membership to view posts. Canada Pet Reunion does not operate or moderate these Facebook groups.</p>
@@ -345,26 +377,30 @@ footer p{margin:0}
 <script>
 (function(){
   const search=document.getElementById('groupSearch');
-  const region=document.getElementById('regionFilter');
   const cards=[...document.querySelectorAll('.fb-card')];
   const count=document.getElementById('groupCount');
   const empty=document.getElementById('noGroups');
+  const fbRegions=[...document.querySelectorAll('.fb-region-group')];
   function filterGroups(){
     const q=search.value.trim().toLowerCase();
-    const r=region.value;
     let visible=0;
-    cards.forEach(card=>{
-      const matchesText=!q||card.dataset.search.includes(q);
-      const matchesRegion=r==='all'||card.dataset.region===r;
-      const show=matchesText&&matchesRegion;
-      card.hidden=!show;
-      if(show) visible++;
+    fbRegions.forEach(regionGroup=>{
+      let regionVisible=0;
+      const regionName=regionGroup.dataset.regionGroup.toLowerCase();
+      regionGroup.querySelectorAll('.fb-card').forEach(card=>{
+        const haystack=(card.dataset.search+' '+card.textContent+' '+regionName).toLowerCase();
+        const show=!q||haystack.includes(q);
+        card.hidden=!show;
+        if(show){visible++;regionVisible++;}
+      });
+      regionGroup.hidden=regionVisible===0;
+      if(q&&regionVisible) regionGroup.open=true;
+      if(!q) regionGroup.open=false;
     });
     count.textContent=`Showing ${visible} of ${cards.length} listed groups`;
     empty.hidden=visible!==0;
   }
   search.addEventListener('input',filterGroups);
-  region.addEventListener('change',filterGroups);
   filterGroups();
 
   const shelterSearch=document.getElementById('shelterSearch');
