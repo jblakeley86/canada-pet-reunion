@@ -50,6 +50,22 @@ h2{margin:0 0 12px;color:var(--navy-deep);font:500 clamp(1.55rem,3.5vw,2rem)/1.2
 .fb-meta{font-size:.92rem}
 .muted-link{display:inline-block;color:var(--muted);font-size:.92rem;font-style:italic}
 .source-line{margin:16px 0 0;color:var(--muted);font-size:.9rem}
+.region-group{margin:0 0 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.region-group>summary{cursor:pointer;list-style:none;padding:17px 19px;background:#eef2f4;color:var(--navy-deep);font-weight:700;font-size:1.04rem;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.region-group>summary::-webkit-details-marker{display:none}
+.region-group>summary:after{content:"+";font-size:1.3rem;color:var(--copper);font-weight:400}
+.region-group[open]>summary:after{content:"−"}
+.region-locations{padding:12px 12px 2px}
+.location-group{margin:0 0 10px;background:var(--paper);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.location-group summary{cursor:pointer;list-style:none;padding:15px 18px;color:var(--navy-deep);font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.location-group summary::-webkit-details-marker{display:none}
+.location-group summary:after{content:"+";font-size:1.25rem;color:var(--copper);font-weight:400}
+.location-group[open] summary:after{content:"−"}
+.location-group summary:hover{background:var(--blue-pale)}
+.location-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 14px 14px}
+.location-items .resource-card{padding:17px}
+.location-items .resource-card h3{font-size:1.12rem}
+@media(max-width:650px){.location-items{grid-template-columns:1fr}}
 .directory-note{padding:18px 20px;background:var(--blue-pale);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#465966;font-size:.95rem}
 footer{padding:25px 22px;background:var(--navy-deep);color:#e9eef2;font-size:.9rem}
 .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -65,7 +81,7 @@ footer p{margin:0}
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#websites">Lost-and-Found Websites</a>
-      <a href="#alberta">Alberta Humane Societies and SPCAs</a>
+      <a href="#alberta">Alberta Animal Shelters and Services</a>
       <a href="#municipal">Municipal Animal Services</a>
     </nav>
   </div>
@@ -195,38 +211,109 @@ footer p{margin:0}
   <section id="alberta">
     <div class="section-heading">
       <p class="eyebrow">Alberta directory</p>
-      <h2>Humane Societies, SPCAs and Animal Shelters</h2>
-      <p>Find established organizations by community. Use each organization's website to confirm current services, intake procedures and service area.</p>
+      <h2>Humane Societies, SPCAs and Animal Services</h2>
+      <p>Choose a region, then expand a town or location to see its organizations. Search by organization name or community to find a listing quickly.</p>
     </div>
     <div class="directory-controls">
-      <label for="shelterSearch">Search by organization or community</label>
-      <input id="shelterSearch" type="search" placeholder="Try Calgary, Red Deer, Edmonton..." autocomplete="off">
-      <p id="shelterCount" class="results-count" aria-live="polite">Showing listed Alberta organizations</p>
+      <label for="shelterSearch">Search by organization, town or region</label>
+      <input id="shelterSearch" type="search" placeholder="Try Calgary, Red Deer, Edmonton, or an organization name..." autocomplete="off">
+      <p id="shelterCount" class="results-count" aria-live="polite">Showing 20 verified listings</p>
     </div>
-    <div class="cards" id="albertaOrganizations">
-      <article class="resource-card shelter-card" data-search="alberta spca provincial animal protection alberta"><h3>Alberta SPCA</h3><p>Provincial animal-protection organization. It does not operate a public animal shelter.</p><a class="text-link" href="https://albertaspca.org/" target="_blank" rel="noopener noreferrer">Visit Alberta SPCA</a></article>
-      <article class="resource-card shelter-card" data-search="bonnyville bonnyville district spca"><h3>Bonnyville &amp; District SPCA</h3><p>Bonnyville and district.</p><a class="text-link" href="https://bonnyvillespca.ca/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="lloydminster border paws animal shelter"><h3>Border Paws Animal Shelter</h3><p>Lloydminster and area.</p><a class="text-link" href="https://lloydminsterspca.com/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="hanna harvest sky animal rescue"><h3>Harvest Sky Animal Rescue</h3><p>Hanna and surrounding area.</p><a class="text-link" href="https://www.harvestskyrescue.ca/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="bow valley bow valley spca"><h3>Bow Valley SPCA</h3><p>Bow Valley region.</p><a class="text-link" href="https://www.bowvalleyspca.org/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="hinton hinton district spca"><h3>Hinton &amp; District SPCA</h3><p>Hinton and district.</p><a class="text-link" href="https://www.hintondistrictspca.com/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="brooks brooks animal protection society"><h3>Brooks Animal Protection Society</h3><p>Brooks and area.</p><a class="text-link" href="https://www.bapsociety.com/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="cold lake lakeland humane society"><h3>Lakeland Humane Society</h3><p>Cold Lake and Lakeland region.</p><a class="text-link" href="https://lakelandhumanesociety.org/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="calgary calgary humane society"><h3>Calgary Humane Society</h3><p>Calgary.</p><a class="text-link" href="https://www.calgaryhumane.ca/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="red deer central alberta humane society"><h3>Central Alberta Humane Society</h3><p>Red Deer and Central Alberta.</p><a class="text-link" href="https://cahumane.com/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="lethbridge lethbridge district humane society"><h3>Lethbridge &amp; District Humane Society</h3><p>Lethbridge and district.</p><a class="text-link" href="https://lethbridgehumanesociety.com/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="cochrane cochrane humane society"><h3>Cochrane Humane Society</h3><p>Cochrane and area.</p><a class="text-link" href="https://www.cochranehumane.ca/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="medicine hat medicine hat spca"><h3>Medicine Hat SPCA</h3><p>Medicine Hat and area.</p><a class="text-link" href="https://medhatspca.ca/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="crowsnest pass crowsnest pass spca"><h3>Crowsnest Pass SPCA</h3><p>Crowsnest Pass and area.</p><a class="text-link" href="https://cnpspca.org/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="peace river peace regional spca"><h3>Peace Regional SPCA</h3><p>Peace River and area.</p><a class="text-link" href="https://www.peaceregionalspca.com/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="drumheller drumheller district humane society"><h3>Drumheller &amp; District Humane Society</h3><p>Drumheller and district.</p><a class="text-link" href="https://www.drumhellerhumane.com/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="pincher creek pincher creek humane society"><h3>Pincher Creek Humane Society</h3><p>Pincher Creek and area.</p><a class="text-link" href="https://www.pinchercreekhumanesociety.org/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="edmonton edmonton humane society"><h3>Edmonton Humane Society</h3><p>Edmonton.</p><a class="text-link" href="https://www.edmontonhumanesociety.com/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="didsbury wild rose humane society"><h3>Wild Rose Humane Society</h3><p>Didsbury and surrounding area.</p><a class="text-link" href="https://www.wildrosehumane.ca/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
-      <article class="resource-card shelter-card" data-search="fort mcmurray fort mcmurray spca wood buffalo"><h3>Fort McMurray SPCA</h3><p>Fort McMurray and Wood Buffalo region.</p><a class="text-link" href="https://fmspca.ca/" target="_blank" rel="noopener noreferrer">Visit organization website</a></article>
+    <div id="albertaOrganizations">
+      <details class="region-group"><summary>Northern Alberta</summary><div class="region-locations">
+        <details class="location-group"><summary>Fort McMurray</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="fort mcmurray spca"><h3>Fort McMurray SPCA</h3>
+            <a class="text-link" href="http://www.fortmcmurrayspca.ca/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>Hinton</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="hinton district spca"><h3>Hinton &amp; District SPCA</h3>
+            <a class="text-link" href="http://hintondistrictspca.com/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>High Level</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="high level northern lights regional humane society"><h3>Northern Lights Regional Humane Society</h3>
+            <p>High Level.</p>
+            <a class="text-link" href="http://www.northernlightshumanesociety.ca/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>Peace River</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="peace regional spca peace river"><h3>Peace Regional SPCA</h3>
+            <a class="text-link" href="https://www.peaceregionalspca.com/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+      </div></details>
+      <details class="region-group"><summary>Central Alberta</summary><div class="region-locations">
+        <details class="location-group"><summary>Red Deer and Central Alberta</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="red deer alberta animal services red deer"><h3>Alberta Animal Services (Red Deer)</h3>
+            <a class="text-link" href="http://www.albertaanimalservices.ca/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+          <article class="resource-card shelter-card" data-search="red deer central alberta humane society formerly red deer spca"><h3>Central Alberta Humane Society</h3>
+            <p>Formerly Red Deer SPCA.</p>
+            <a class="text-link" href="http://cahumane.com/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>Drayton Valley</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="drayton valley cause for critters"><h3>Cause for Critters</h3>
+            <a class="text-link" href="https://www.facebook.com/causeforcritters/" target="_blank" rel="noopener noreferrer">Visit Facebook page</a></article>
+        </div></details>
+        <details class="location-group"><summary>Drumheller</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="drumheller district humane society"><h3>Drumheller &amp; District Humane Society</h3>
+            <a class="text-link" href="http://www.drumhellerhumane.org/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+      </div></details>
+      <details class="region-group"><summary>Edmonton &amp; Area</summary><div class="region-locations">
+        <details class="location-group"><summary>Edmonton</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="edmonton city animal control services municipal"><h3>City of Edmonton Animal Control Services</h3>
+            <a class="text-link" href="https://www.edmonton.ca/city_government/bylaws/animal-control-services.aspx" target="_blank" rel="noopener noreferrer">Visit city website</a></article>
+          <article class="resource-card shelter-card" data-search="edmonton humane society"><h3>Edmonton Humane Society</h3>
+            <a class="text-link" href="https://www.edmontonhumanesociety.com/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>Parkland County</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="parkland county animal shelter animal services"><h3>Parkland County Animal Shelter</h3>
+            <a class="text-link" href="https://www.parklandcounty.com/home-property-utilities/animal-services/animal-shelter/" target="_blank" rel="noopener noreferrer">Visit county website</a></article>
+        </div></details>
+      </div></details>
+      <details class="region-group"><summary>Calgary &amp; Area</summary><div class="region-locations">
+        <details class="location-group"><summary>Calgary</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="calgary humane society"><h3>Calgary Humane Society</h3>
+            <a class="text-link" href="http://www.calgaryhumane.ca/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>Cochrane</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="cochrane area humane society"><h3>Cochrane &amp; Area Humane Society</h3>
+            <a class="text-link" href="http://www.cochranehumane.ca/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>Bow Valley</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="bow valley bow valley spca"><h3>Bow Valley SPCA</h3>
+            <a class="text-link" href="http://www.bowvalleyspca.org/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+      </div></details>
+      <details class="region-group"><summary>Southern Alberta</summary><div class="region-locations">
+        <details class="location-group"><summary>Brooks</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="brooks animal protection society"><h3>Brooks Animal Protection Society</h3>
+            <a class="text-link" href="http://www.bapsociety.com/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>Lethbridge</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="lethbridge district humane society"><h3>Lethbridge &amp; District Humane Society</h3>
+            <a class="text-link" href="http://lethbridgehumanesociety.com/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>Medicine Hat</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="medicine hat spca"><h3>Medicine Hat SPCA</h3>
+            <a class="text-link" href="https://medhatspca.ca/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+      </div></details>
+      <details class="region-group"><summary>Eastern Alberta</summary><div class="region-locations">
+        <details class="location-group"><summary>Bonnyville</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="bonnyville bonnyville spca"><h3>Bonnyville SPCA</h3>
+            <a class="text-link" href="https://bonnyvillespca.ca/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>Lloydminster</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="lloydminster border paws animal shelter lloydminster district spca"><h3>Border Paws Animal Shelter</h3>
+            <p>Formerly Lloydminster &amp; District SPCA.</p>
+            <a class="text-link" href="https://lloydminsterspca.com/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+        <details class="location-group"><summary>St. Paul</summary><div class="location-items">
+          <article class="resource-card shelter-card" data-search="st paul animal shelter"><h3>St. Paul Animal Shelter</h3>
+            <a class="text-link" href="http://www.stpaulanimalshelter.org/" target="_blank" rel="noopener noreferrer">Visit website</a></article>
+        </div></details>
+      </div></details>
     </div>
-    <p id="noShelters" class="directory-note" hidden>No organizations match that search. Try another community or a broader search.</p>
-    <p class="source-line">The organizations above are drawn from the <a href="https://albertaspca.org/animal-shelters/" target="_blank" rel="noopener noreferrer">Alberta SPCA's directory of Alberta shelters and humane organizations</a>. This is a community directory, not an endorsement or a guarantee of current intake availability. Listings and service areas can change; confirm details directly before travelling.</p>
+    <p id="noShelters" class="directory-note" hidden>No organizations match that search. Try another community.</p>
+    <p class="source-line">These 20 listings have been supplied and verified by the site administrator. Organization names, service areas and intake procedures can change; confirm details directly before travelling. Canada Pet Reunion is a directory and does not operate or represent these organizations.</p>
   </section>
 
   <section id="municipal">
@@ -282,18 +369,37 @@ footer p{margin:0}
 
   const shelterSearch=document.getElementById('shelterSearch');
   const shelterCards=[...document.querySelectorAll('.shelter-card')];
+  const locationGroups=[...document.querySelectorAll('.location-group')];
+  const regionGroups=[...document.querySelectorAll('.region-group')];
   const shelterCount=document.getElementById('shelterCount');
   const noShelters=document.getElementById('noShelters');
   if(shelterSearch){
     function filterShelters(){
       const q=shelterSearch.value.trim().toLowerCase();
       let visible=0;
-      shelterCards.forEach(card=>{
-        const show=!q||card.dataset.search.includes(q);
-        card.hidden=!show;
-        if(show) visible++;
+      regionGroups.forEach(regionGroup=>{
+        let regionVisible=0;
+        const towns=[...regionGroup.querySelectorAll('.location-group')];
+        towns.forEach(town=>{
+          const cards=[...town.querySelectorAll('.shelter-card')];
+          let townVisible=0;
+          cards.forEach(card=>{
+            const townName=town.querySelector('summary').textContent.toLowerCase();
+            const regionName=regionGroup.querySelector(':scope > summary').textContent.toLowerCase();
+            const haystack=(card.dataset.search+' '+card.textContent+' '+townName+' '+regionName).toLowerCase();
+            const show=!q||haystack.includes(q);
+            card.hidden=!show;
+            if(show){visible++;townVisible++;regionVisible++;}
+          });
+          town.hidden=townVisible===0;
+          if(q&&townVisible) town.open=true;
+          if(!q) town.open=false;
+        });
+        regionGroup.hidden=regionVisible===0;
+        if(q&&regionVisible) regionGroup.open=true;
+        if(!q) regionGroup.open=false;
       });
-      shelterCount.textContent=`Showing ${visible} of ${shelterCards.length} listed organizations`;
+      shelterCount.textContent=`Showing ${visible} of ${shelterCards.length} verified listings`;
       noShelters.hidden=visible!==0;
     }
     shelterSearch.addEventListener('input',filterShelters);
