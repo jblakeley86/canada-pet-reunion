@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to Do When Your Pet Is Lost | Canada Pet Reunion</title>
+<meta name="description" content="Canada Pet Reunion brings together lost-and-found pet resources, community groups and animal services across Canada.">
+<style>
+
+:root{
+  --navy:#263b50;
+  --navy-deep:#1d3042;
+  --blue:#7895a8;
+  --blue-pale:#e8edf0;
+  --ivory:#faf8f3;
+  --paper:#fffefa;
+  --ink:#293640;
+  --muted:#687681;
+  --copper:#b77b5b;
+  --line:#dce2e5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+a{color:inherit}
+.site-header{background:var(--navy);color:var(--paper);padding:26px 22px 23px}
+.header-inner,main,.footer-inner{width:min(1080px,100%);margin:0 auto}
+.brand{margin:0;font:500 clamp(1.65rem,4vw,2.15rem) Georgia,"Times New Roman",serif;letter-spacing:.045em}
+.rule{width:54px;height:3px;margin-top:15px;background:var(--copper)}
+nav{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:19px}
+nav a{color:#f2f5f6;text-decoration:none;font-size:.92rem}
+nav a:hover{text-decoration:underline}
+main{padding:36px 22px 64px}
+section{margin:0 0 34px}
+.intro{padding:clamp(24px,5vw,42px);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(35,55,72,.06)}
+.eyebrow{margin:0 0 8px;color:var(--copper);font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+h2{margin:0 0 12px;color:var(--navy-deep);font:500 clamp(1.55rem,3.5vw,2rem)/1.25 Georgia,"Times New Roman",serif}
+.intro p{max-width:850px;margin:0;color:#4d5a64;font-size:1.04rem}
+.section-heading{margin-bottom:16px}
+.section-heading p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.guide-promo{margin:0 0 34px;padding:22px 25px;background:var(--blue-pale);border-left:4px solid var(--copper)}
+.guide-promo h2{margin-bottom:8px}
+.guide-promo p:not(.eyebrow){margin:0 0 12px;color:#4d5a64}
+.resource-card{padding:23px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.resource-card h3{margin:0 0 7px;color:var(--navy-deep);font:500 1.28rem Georgia,"Times New Roman",serif}
+.resource-card p{margin:0 0 15px;color:var(--muted)}
+.text-link{display:inline-block;color:var(--navy);font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}
+.text-link:hover{color:var(--copper)}
+.directory-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:end;margin:0 0 16px;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.directory-controls label{font-size:.88rem;font-weight:700;color:var(--navy-deep)}
+.directory-controls input,.directory-controls select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #bdc8cf;border-radius:7px;background:#fff;color:var(--ink);font:inherit}
+.results-count{grid-column:1/-1;margin:0;color:var(--muted);font-size:.9rem}
+.fb-meta{font-size:.92rem}
+.muted-link{display:inline-block;color:var(--muted);font-size:.92rem;font-style:italic}
+.source-line{margin:16px 0 0;color:var(--muted);font-size:.9rem}
+.fb-region-group{margin:0 0 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fb-region-group>summary{cursor:pointer;list-style:none;padding:17px 19px;background:#eef2f4;color:var(--navy-deep);font-weight:700;font-size:1.04rem;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fb-region-group>summary::-webkit-details-marker{display:none}
+.fb-region-group>summary:after{content:"+";font-size:1.3rem;color:var(--copper);font-weight:400}
+.fb-region-group[open]>summary:after{content:"−"}
+.fb-region-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:12px}
+.region-total{margin-left:auto;margin-right:8px;color:var(--muted);font-size:.86rem;font-weight:500}
+@media(max-width:650px){.fb-region-cards{grid-template-columns:1fr}}
+.region-group{margin:0 0 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.region-group>summary{cursor:pointer;list-style:none;padding:17px 19px;background:#eef2f4;color:var(--navy-deep);font-weight:700;font-size:1.04rem;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.region-group>summary::-webkit-details-marker{display:none}
+.region-group>summary:after{content:"+";font-size:1.3rem;color:var(--copper);font-weight:400}
+.region-group[open]>summary:after{content:"−"}
+.region-locations{padding:12px 12px 2px}
+.location-group{margin:0 0 10px;background:var(--paper);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.location-group summary{cursor:pointer;list-style:none;padding:15px 18px;color:var(--navy-deep);font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.location-group summary::-webkit-details-marker{display:none}
+.location-group summary:after{content:"+";font-size:1.25rem;color:var(--copper);font-weight:400}
+.location-group[open] summary:after{content:"−"}
+.location-group summary:hover{background:var(--blue-pale)}
+.location-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 14px 14px}
+.location-items .resource-card{padding:17px}
+.location-items .resource-card h3{font-size:1.12rem}
+@media(max-width:650px){.location-items{grid-template-columns:1fr}}
+.directory-note{padding:18px 20px;background:var(--blue-pale);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#465966;font-size:.95rem}
+footer{padding:25px 22px;background:var(--navy-deep);color:#e9eef2;font-size:.9rem}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer p{margin:0}
+@media(max-width:650px){.cards{grid-template-columns:1fr}.directory-controls{grid-template-columns:1fr}main{padding-top:24px}}
+
+
+.site-header .brand a {{ color: inherit; text-decoration: none; }}
+.site-header nav a[aria-current="page"] {{ font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }}
+.page-intro {{ max-width: 900px; margin: 0 auto 1.5rem; }}
+.home-links {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:1.5rem 0; }}
+.home-link {{ display:block; padding:1.25rem; border:1px solid rgba(20,40,60,.18); border-radius:14px; background:rgba(255,255,255,.72); color:inherit; text-decoration:none; }}
+.home-link:hover {{ transform:translateY(-2px); }}
+.home-link h3 {{ margin-top:0; }}
+.about-message {{ max-width:900px; }}
+
+</style>
+</head>
+<body>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <h1 class="brand"><a href="index.html">CANADA PET REUNION</a></h1>
+        <div aria-hidden="true" class="rule"></div>
+        <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="facebook-groups.html">Facebook Groups</a><a href="pet-websites.html">Lost-and-Found Websites</a><a href="alberta-shelters.html">SPCAs & Humane Societies</a><a href="lost-pet-guide.html" aria-current="page">Lost Pet Guide</a></nav>
+      </div>
+    </header>
+<main>
+<a class="back-link" href="index.html">← Back to Canada Pet Reunion directory</a>
+<div class="guide-content">
+<section class="intro" id="lost-tips">
+<p class="eyebrow">Start here</p>
+<h2>What to Do When Your Pet Is Lost</h2>
+<p>Act quickly, stay organized and begin close to where your pet was last seen. Keep checking back and widen your search as needed. The following steps offer practical ways to organize your search and connect with local resources.</p>
+<h3>First steps for any missing pet</h3>
+<ol>
+<li><strong>Search your immediate area.</strong> Start where your pet was last seen. Check yards, garages, sheds, under decks, bushes and other places a frightened animal could hide. Ask neighbours to check enclosed spaces and review doorbell or security-camera footage if available. Search again during quieter times.</li>
+<li><strong>Report your pet on Petco Love Lost.</strong> Upload a clear photo, create a lost-pet report and review possible photo matches. Check back regularly and watch for alerts. The service uses photo-matching technology, but it does not replace contacting local organizations directly.</li>
+<li><strong>Contact nearby animal organizations.</strong> Call and, when possible, visit animal shelters, SPCA and humane societies, municipal animal services, veterinary clinics and emergency veterinary hospitals. File a lost-pet report with each organization. Start with those serving your immediate area, then expand to neighbouring communities and surrounding regions.</li>
+<li><strong>Search multiple websites and Facebook groups.</strong> Check several lost-and-found websites, community pages and regional Facebook groups. Look at found-pet listings as well as lost-pet listings. Submit your own report wherever possible and check again often because listings are updated independently.</li>
+<li><strong>Create lost-pet posters and online posts.</strong> Use a recent, clear photo and include your pet’s name, size, colour, distinguishing features, the general area and date last seen, and a phone number where you can be reached. Share digital copies widely and place printed posters at permitted community locations, veterinary clinics and local businesses. Ask neighbours, delivery drivers and others who regularly travel through the area to keep watch.</li>
+<li><strong>Check identification.</strong> Contact your pet’s microchip registry and confirm that your phone number and other contact details are current. Notify your veterinarian and any relevant municipal licensing service. Keep your phone charged, check messages and answer calls from unfamiliar numbers when possible.</li>
+</ol>
+<h3>If your dog is missing</h3>
+<ul>
+<li>Search the immediate area and ask neighbours to check yards, garages, sheds and outbuildings. Expand the search to nearby streets, parks, trails and places your dog knows.</li>
+<li>Bring a leash and high-value treats when searching. If you spot your dog, do not run toward or chase them. Stay calm, turn slightly sideways, crouch or sit if safe, speak softly and encourage them to approach. A frightened dog may run even from someone they know.</li>
+<li>Share sightings with a small coordinated group so people can watch from a distance and avoid driving the dog farther away. If the dog is near traffic or otherwise unsafe to approach, contact local animal services for help.</li>
+<li>Consider using a trail camera or motion-activated wildlife camera near a reported sighting, a quiet travel route or a sheltered area. Position it to monitor activity without disturbing the dog, and check footage frequently. Use food or bait cautiously because it can attract wildlife or other animals.</li>
+</ul>
+<h3>If your cat is missing</h3>
+<ul>
+<li>Search very close to home first. Look carefully under decks, in shrubs, garages, sheds, crawl spaces and other small, quiet hiding places. An indoor cat that gets outside may hide silently rather than respond when called.</li>
+<li>Search when the neighbourhood is quiet, such as late evening or early morning. Use a flashlight to look for eye-shine and bring familiar treats or a favourite toy.</li>
+<li>Place familiar bedding or an item with your scent near a safe, sheltered spot. Some people also put out a used litterbox, but this is not a guaranteed method and advice about it varies; monitor it and consider local wildlife and other-animal risks. Do not leave food unattended if it may attract wildlife.</li>
+<li>If your cat is sighted but will not approach, avoid chasing. Stay quiet, give them space and ask a local rescue or experienced lost-pet recovery group about safe monitoring or humane-trap options.</li>
+<li>A trail camera or motion-activated camera can help confirm whether your cat is visiting a hiding place or feeding station, especially overnight. Aim it toward the suspected route or location, check footage regularly and avoid leaving food out unattended where it could attract wildlife.</li>
+</ul>
+<p class="source-line"><strong>Important:</strong> Keep searching and checking listings even if your pet has been missing for several days. No single website or organization has every lost or found animal. Online tools and advice may not reflect local procedures. Contact Alberta and Canadian organizations directly for current reporting instructions.</p>
+</section>
+</div>
+</main>
+<footer>
+<div class="footer-inner">
+<p>Canada Pet Reunion</p>
+<p>A directory of lost-and-found pet resources across Canada.</p>
+</div>
+</footer>
+<script>
+
+</script>
+</body>
+</html>
